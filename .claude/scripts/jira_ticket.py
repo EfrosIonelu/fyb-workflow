@@ -31,14 +31,14 @@ cfg = load_env()
 f = call(cfg, "GET", f"/rest/api/3/issue/{a.key}?fields=summary,status,issuetype,assignee,reporter,priority,description,comment")["fields"]
 name = lambda u: (u or {}).get("displayName", "-")
 print(f"{a.key} · {f['issuetype']['name']} · {f['status']['name']} · {(f.get('priority') or {}).get('name', '-')}")
-print(f"„{f['summary']}”")
+print(f"'{f['summary']}'")
 print(f"assignee: {name(f['assignee'])} | reporter: {name(f['reporter'])}")
 print(browse(cfg, a.key))
-print("\n--- descriere ---")
-print(text(f.get("description")).strip() or "(goală)")
+print("\n--- description ---")
+print(text(f.get("description")).strip() or "(empty)")
 comments = f["comment"]["comments"][-a.comments:]
 if comments:
-    print(f"\n--- ultimele {len(comments)} comentarii ---")
+    print(f"\n--- last {len(comments)} comments ---")
     for c in comments:
         print(f"[{c['created'][:10]}] {name(c['author'])}:")
         print(text(c["body"]).strip() + "\n")

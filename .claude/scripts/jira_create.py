@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create a Jira issue in JIRA_PROJECT, assigned to the token owner. Prints only key + link.
 
-usage: jira_create.py --type Task --summary "Titlu" --body-file descriere.md [--parent ENE-1]
+usage: jira_create.py --type Task --summary "Title" --body-file description.md [--parent ENE-1]
        types: Task | Story | Bug | Epic | Sub-task (Sub-task needs --parent)
 """
 import argparse
@@ -29,5 +29,5 @@ if a.parent:
     fields["parent"] = {"key": a.parent}
 
 key = call(cfg, "POST", "/rest/api/3/issue", {"fields": fields})["key"]
-print(f"✓ {key} · {a.type} · „{a.summary}”")
+print(f"✓ {key} · {a.type} · '{a.summary}'")
 print(browse(cfg, key))

@@ -2,6 +2,6 @@
 .claude/project/.env
 .claude/settings.local.json
 
-# folder de test (proiect mimat)
+# test folder (mock project)
 sandbox/
 __pycache__/

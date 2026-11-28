@@ -1,6 +1,6 @@
 ---
 name: fyb-jira
-description: Create a Jira ticket or write a Jira comment in a human, clear way. Use when the user says "hai sa facem un ticket", "scrie in jira", "pune un comentariu pe ENE-…", or wants to see a ticket / list tickets.
+description: Create a Jira ticket or write a Jira comment in a human, clear way. Use when the user asks to create a ticket, write in Jira, comment on ENE-…, or see / list tickets (in any language).
 ---
 
 # fyb-jira
@@ -17,13 +17,13 @@ Everything goes through the scripts in `.claude/scripts/` (config in `.claude/pr
 
 ## Flow: ticket or comment
 
-Ask **one question per message**, short, each with a suggested answer the user can accept with "da".
+Ask **one question per message**, short, each with a suggested answer the user can accept with "yes".
 Skip a question when the conversation already answers it.
 
-1. **Pentru cine?** dev / QA / PM / client. This sets the tone and the level of detail.
-2. **Despre ce?** One sentence. For a comment: read the ticket first with `jira_ticket.py`.
-3. **Ce trebuie să conțină?** Suggest the default sections for the audience (below); the user adds or removes.
-4. **(ticket only) Tip?** Task / Story / Bug / Epic. Suggest one.
+1. **Who is it for?** dev / QA / PM / client. This sets the tone and the level of detail.
+2. **What is it about?** One sentence. For a comment: read the ticket first with `jira_ticket.py`.
+3. **What should it contain?** Suggest the default sections for the audience (below); the user adds or removes.
+4. **(ticket only) Type?** Task / Story / Bug / Epic. Suggest one.
 
 Then write the draft to the scratchpad as markdown, **show it in full**, and wait for "ok" / corrections.
 Only after explicit confirmation run the script. Final answer = the script's two lines (key + link), nothing more.
@@ -33,20 +33,29 @@ Only after explicit confirmation run the script. Final answer = the script's two
 - Project: `JIRA_PROJECT` from `.env`. Never another project.
 - Assignee: the token owner (script does it). The user reassigns from the link.
 - No sprint, labels, priority, components unless asked.
-- Language: Romanian unless the user asks otherwise. Code, endpoints, field names stay as they are.
+- Language: **always English** in Jira (and GitHub / Slack). Talk to the user in their language; only the
+  posted text is English. Code, endpoints, field names stay as they are.
 
 ## Sections per audience
 
-- **dev:** Context (2-3 rânduri) · Ce trebuie făcut · Criterii de acceptare · Note tehnice / fișiere
-- **QA:** Ce s-a schimbat · Pași de testare (numerotați) · Rezultat așteptat · Ce nu e acoperit
-- **PM / client:** Ce problemă rezolvă · Ce se schimbă pentru utilizator · Ce mai e de decis
-- **Bug:** Ce se întâmplă · Ce ar trebui să se întâmple · Pași de reproducere · Unde (env, link Sentry)
+- **dev:** Context (2-3 lines) · What needs to be done · Acceptance criteria · Technical notes
+- **QA:** What changed · Test steps (numbered) · Expected result · Not covered
+- **PM / client:** Problem it solves · What changes for the user · Still to decide
+- **Bug:** What happens · What should happen · Steps to reproduce · Where (env, Sentry link)
+
+When the change needs setup, add a **Deploy / setup** section: one-time commands on the server, cron entries,
+workers (queue + command + processes), new env vars. Same rules as `fyb-slack`.
+
+## What not to write
+
+General information only: what the feature does, the API, how to run / deploy it. Leave out who worked on it,
+where, which files were touched, what was run locally, debugging history, "I changed / I fixed".
 
 ## How to write (human, not AI)
 
 - Short sentences. One idea per sentence. Write like a colleague, not like a report.
-- Start with what the reader needs; no "Acest ticket are ca scop…".
+- Start with what the reader needs; no "The purpose of this ticket is…".
 - No filler words, no emojis, no bold everywhere, no "robust / seamless / comprehensive".
-- Concrete: names of screens, endpoints, fields, numbers. If something is unknown, say "nu știm încă".
-- A comment answers what was asked; open questions go in a final "Întrebări" list, each addressed to a person.
+- Concrete: names of screens, endpoints, fields, numbers. If something is unknown, say "not known yet".
+- A comment answers what was asked; open questions go in a final "Questions" list, each addressed to a person.
 - Supported markdown: `#` headings, `-` lists, `1.` lists, ``` code, **bold**, `code`, [link](url).

@@ -20,7 +20,7 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip())
     missing = [k for k in ("JIRA_URL", "JIRA_EMAIL", "JIRA_TOKEN", "JIRA_PROJECT") if not os.environ.get(k)]
     if missing:
-        sys.exit(f"Lipsesc din {ENV_FILE}: {', '.join(missing)} (vezi .env.example)")
+        sys.exit(f"Missing in {ENV_FILE}: {', '.join(missing)} (see .env.example)")
     return {
         "url": os.environ["JIRA_URL"].rstrip("/"),
         "email": os.environ["JIRA_EMAIL"],

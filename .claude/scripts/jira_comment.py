@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add a comment to a Jira issue. Prints only the comment link.
 
-usage: jira_comment.py ENE-3 --body-file comentariu.md
+usage: jira_comment.py ENE-3 --body-file comment.md
 """
 import argparse
 from pathlib import Path
@@ -15,5 +15,5 @@ a = p.parse_args()
 
 cfg = load_env()
 c = call(cfg, "POST", f"/rest/api/3/issue/{a.key}/comment", {"body": md_to_adf(Path(a.body_file).read_text())})
-print(f"✓ comentariu pe {a.key}")
+print(f"✓ comment on {a.key}")
 print(f"{browse(cfg, a.key)}?focusedCommentId={c['id']}")
