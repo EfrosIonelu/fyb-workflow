@@ -1,0 +1,19 @@
+{
+  "kind": "concept",
+  "date": "YYYY-MM-DD",
+  "jira": "ENE-0",
+  "title": "Name of the concept / rule",
+  "summary": "One sentence: what the idea is and why it exists.",
+  "tags": [],
+  "sections": [
+    { "heading": "The idea", "blocks": [
+      { "type": "text", "text": "" }
+    ] },
+    { "heading": "How it works", "blocks": [
+      { "type": "workflow", "mermaid": "flowchart LR\n  A --> B" }
+    ] },
+    { "heading": "Terms", "blocks": [
+      { "type": "table", "columns": ["Term", "Meaning"], "rows": [["", ""]] }
+    ] }
+  ]
+}

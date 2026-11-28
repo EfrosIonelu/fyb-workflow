@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Changelog</a>
+  <input id="search" type="search" placeholder="Search title, ticket, tag, text…  ( / )" autocomplete="off">
+  <div class="views">
+    <button data-view="kind" class="on">By type</button>
+    <button data-view="date">By date</button>
+  </div>
+</header>
+<div class="layout">
+  <nav id="tree" aria-label="Entries"></nav>
+  <main id="content"></main>
+</div>
+<script src="data.js"></script>
+<script src="assets/vendor/mermaid.min.js" onerror="this.remove()"></script>
+<script src="assets/blocks/basic.js"></script>
+<script src="assets/blocks/json.js"></script>
+<script src="assets/blocks/endpoint.js"></script>
+<script src="assets/blocks/workflow.js"></script>
+<script src="assets/blocks/screen.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "id": "catalog",
+  "kind": "concept",
+  "date": "2026-11-28",
+  "jira": "",
+  "title": "All blocks",
+  "summary": "Every block type with a working example. blocks.html renders this file.",
+  "tags": [],
+  "sections": [
+    {
+      "heading": "Blocks",
+      "blocks": [
+        { "type": "text", "text": "Plain paragraph with **bold**, `code` and a [link](https://example.com)." },
+        { "type": "list", "ordered": false, "items": ["First point", "Second point with `code`"] },
+        { "type": "table", "columns": ["Field", "Type", "Meaning"], "rows": [["`status`", "string", "draft / published"], ["`updatedAt`", "datetime", "last change, UTC"]] },
+        { "type": "callout", "variant": "warning", "text": "Run the migration **before** deploying the new worker." },
+        { "type": "steps", "items": [
+          { "title": "Open the trial page", "text": "Menu → Trials → pick one." },
+          { "title": "Press Export", "text": "Choose `USDM` or `FHIR`." },
+          "Download the file."
+        ] },
+        { "type": "code", "language": "bash", "title": "Deploy", "code": "php bin/console doctrine:migrations:migrate -n\nphp bin/console messenger:consume async --limit=500" },
+        { "type": "json", "title": "Stored record", "open": 1, "data": { "id": "c1f2", "status": "published", "sites": [{ "city": "Bucharest", "active": true }], "score": 0.82, "notes": null } },
+        { "type": "endpoint", "method": "POST", "path": "/api/trials/{id}/export", "auth": "JWT",
+          "description": "Starts an export. The file is ready when `status` is `done`.",
+          "params": [
+            { "name": "id", "in": "path", "type": "uuid", "required": true, "description": "Trial id" },
+            { "name": "format", "in": "body", "type": "string", "required": true, "description": "`usdm` or `fhir`" }
+          ],
+          "request": { "headers": { "Authorization": "Bearer <token>", "Content-Type": "application/json" }, "body": { "format": "usdm" } },
+          "responses": [
+            { "status": 202, "description": "accepted", "body": { "exportId": "e-91", "status": "queued" } },
+            { "status": 404, "description": "trial not found", "body": { "error": "not_found" } }
+          ] },
+        { "type": "workflow", "title": "Export flow", "mermaid": "flowchart LR\n  U[User] -->|Export| API\n  API -->|queue| W[Worker]\n  W -->|file| S[(Storage)]\n  W -->|done| API" },
+        { "type": "screen", "image": "assets/img/example-screen.svg", "alt": "Trial page", "markers": [
+          { "x": 18, "y": 22, "text": "Trial title and status" },
+          { "x": 82, "y": 22, "text": "**Export** button (new)" },
+          { "x": 50, "y": 70, "text": "Sites list, filtered by country" }
+        ] }
+      ]
+    }
+  ]
+}

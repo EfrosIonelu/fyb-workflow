@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" font-family="sans-serif">
+  <rect width="800" height="450" fill="#f6f6f4"/>
+  <rect x="0" y="0" width="800" height="56" fill="#fff" stroke="#e6e6e3"/>
+  <text x="40" y="104" font-size="22" fill="#1d1d1f">Trial NCT-0001 · Published</text>
+  <rect x="610" y="80" width="140" height="40" rx="8" fill="#2f5bd3"/><text x="650" y="106" font-size="16" fill="#fff">Export</text>
+  <rect x="40" y="160" width="720" height="250" rx="10" fill="#fff" stroke="#e6e6e3"/>
+  <g fill="#e6e6e3"><rect x="70" y="200" width="600" height="18" rx="4"/><rect x="70" y="250" width="520" height="18" rx="4"/><rect x="70" y="300" width="640" height="18" rx="4"/><rect x="70" y="350" width="460" height="18" rx="4"/></g>
+</svg>

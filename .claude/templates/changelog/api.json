@@ -1,0 +1,20 @@
+{
+  "kind": "api",
+  "date": "YYYY-MM-DD",
+  "jira": "ENE-0",
+  "title": "New / changed endpoint",
+  "summary": "One sentence: what a client can do now.",
+  "tags": [],
+  "sections": [
+    { "heading": "Endpoints", "blocks": [
+      { "type": "endpoint", "method": "GET", "path": "/api/...", "auth": "JWT", "description": "",
+        "params": [], "responses": [{ "status": 200, "body": {} }] }
+    ] },
+    { "heading": "Breaking changes", "blocks": [
+      { "type": "callout", "variant": "warning", "text": "None." }
+    ] },
+    { "heading": "Deploy / setup", "blocks": [
+      { "type": "code", "language": "bash", "code": "# one-time commands, cron, workers, env vars" }
+    ] }
+  ]
+}

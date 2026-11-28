@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">← Changelog</a><span class="sub" style="margin:0">Block catalog: each block rendered, with the JSON that produces it</span></header>
+<main id="content" style="margin:0 auto"></main>
+<script src="data.js"></script>
+<script src="assets/vendor/mermaid.min.js" onerror="this.remove()"></script>
+<script src="assets/blocks/basic.js"></script>
+<script src="assets/blocks/json.js"></script>
+<script src="assets/blocks/endpoint.js"></script>
+<script src="assets/blocks/workflow.js"></script>
+<script src="assets/blocks/screen.js"></script>
+<script>
+  const blocks = (window.FYB_CATALOG && window.FYB_CATALOG.sections || []).flatMap((s) => s.blocks);
+  document.getElementById("content").innerHTML = `<h1>Blocks (${blocks.length})</h1>` + blocks.map((b) => `
+    <h2><code>${FYB.esc(b.type)}</code></h2>
+    <div class="catalog-block">${(FYB.blocks[b.type] || (() => "unknown"))(b)}${FYB.blocks.code({ title: "JSON", code: JSON.stringify(b, null, 2) })}</div>`).join("");
+  (FYB.afterRender || []).forEach((f) => f());
+</script>
+</body>
+</html>

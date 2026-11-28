@@ -1,0 +1,19 @@
+{
+  "kind": "frontend",
+  "date": "YYYY-MM-DD",
+  "jira": "ENE-0",
+  "title": "What changed on screen, in user words",
+  "summary": "One sentence: what the user can do now.",
+  "tags": [],
+  "sections": [
+    { "heading": "What is new", "blocks": [
+      { "type": "screen", "image": "img/ENE-0-screen.png", "markers": [{ "x": 50, "y": 50, "text": "What is here" }] }
+    ] },
+    { "heading": "How to use it", "blocks": [
+      { "type": "steps", "items": [{ "title": "Step", "text": "Detail" }] }
+    ] },
+    { "heading": "Notes", "blocks": [
+      { "type": "callout", "variant": "info", "text": "Limits, permissions, what is not done yet." }
+    ] }
+  ]
+}
