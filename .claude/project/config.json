@@ -1,0 +1,9 @@
+{
+  "jira": {
+    "url": "https://fybromania.atlassian.net"
+  },
+  "sentry": {
+    "org": "",
+    "project": ""
+  }
+}

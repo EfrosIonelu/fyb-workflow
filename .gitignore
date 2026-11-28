@@ -1,0 +1,7 @@
+.idea/
+.claude/project/.env
+.claude/settings.local.json
+
+# folder de test (proiect mimat)
+sandbox/
+__pycache__/
