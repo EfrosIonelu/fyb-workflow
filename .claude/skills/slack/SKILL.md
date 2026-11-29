@@ -8,7 +8,8 @@ description: Write and post a Slack message to the team channel about a feature,
 **First:** `python3 .claude/scripts/status.py slack`. Not configured → say so in one line and stop.
 
 Post with `python3 .claude/scripts/slack/post.py --file <message.txt> [--thread <ts>]`.
-Use the Slack MCP only for things the script can't do (never as a replacement for a missing token).
+Use the Slack MCP only if it is enabled, and only for things the script can't do (never as a replacement for a
+missing token).
 
 When to post at all (case 1 / 2 / 3): see `task-flow`. Nothing to report → no message.
 
@@ -41,7 +42,10 @@ If a section has nothing in it, drop the section. Don't write "Cron: none".
 
 ## Where to find the facts
 
-Read the code before asking. Check the diff / branch / ticket for:
+Start with `python3 .claude/scripts/git/deploy_facts.py`: it lists migrations, cron, workers, commands, env keys, routes and
+dependency changes from the branch diff, without the model. Run it once per close and reuse the output for
+the Slack, Jira, PR and changelog drafts. Then read the code only for what it can't know (what a route returns,
+how many worker processes, what a cron does). On other stacks it finds less; check the diff for:
 - new routes / controllers → API section
 - migrations, seeders, one-off commands → one-time section
 - scheduler (`routes/console.php`, `app/Console/Kernel.php`, `#[AsCronTask]`, `crontab`) → cron section

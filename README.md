@@ -5,11 +5,16 @@ Jira, Slack, GitHub and Sentry from Claude Code.
 
 ## Quick start
 
-1. Copy `.claude/` and `.mcp.json` into the project.
+1. Copy `.claude/` into the project.
 2. `cp .claude/project/.env.example .claude/project/.env` and fill in the services you use.
    A service left empty is skipped: its skills don't run.
 3. `python3 .claude/scripts/status.py` shows what is configured.
-4. Restart Claude Code, then `/mcp` → authenticate `atlassian` and `slack` (optional, the scripts don't need it).
+4. Optional, off by default: the Atlassian and Slack MCP servers. The scripts don't need them, and they add
+   ~1-1.5k tokens to every session. To turn them on: `cp .claude/templates/mcp.json .mcp.json`, restart
+   Claude Code, then `/mcp` → authenticate `atlassian` and `slack`.
+
+New files under `.claude/` that are not in `.gitignore` are staged automatically (`git add`, never a commit)
+by a PostToolUse hook in `.claude/settings.json`.
 
 ## Flow
 
@@ -34,7 +39,7 @@ Every post (Jira, Slack, PR) is shown first and sent only after "ok". PRs go int
 ├── slack/     post.py · history.py
 ├── sentry/    list.py · issue.py · ignore.py · resolve.py · to_slack.py
 ├── github/    pr_list.py · pr_create.py
-├── git/       branch.py
+├── git/       branch.py · deploy_facts.py · auto_add.py (hook)
 ├── docs/      build.py · vendor_fetch.py
 └── log/       history_new.py · questions.py · tokens_report.py
 ```
@@ -45,6 +50,7 @@ python3 .claude/scripts/jira/list.py --open --mine
 python3 .claude/scripts/jira/ticket.py ENE-3
 python3 .claude/scripts/git/branch.py ENE-1 --create
 python3 .claude/scripts/git/branch.py --hotfix --create
+python3 .claude/scripts/git/deploy_facts.py
 python3 .claude/scripts/github/pr_create.py --title "ENE-1 ..." --body-file pr.md
 python3 .claude/scripts/github/pr_list.py
 python3 .claude/scripts/slack/post.py "message"

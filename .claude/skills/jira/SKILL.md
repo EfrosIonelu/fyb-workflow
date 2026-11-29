@@ -19,7 +19,8 @@ When to write at all (bug found, fix done, hand-over): see `task-flow`. A small 
 
 ## Flow: ticket or comment
 
-Ask **one question per message**, short, each with a suggested answer the user can accept with "yes".
+At task close (the `task-flow` close message): take the audience and content from that line and the
+conversation, don't ask, write the draft directly. Otherwise ask **one question per message**, short, each with a suggested answer the user can accept with "yes".
 Skip a question when the conversation already answers it.
 
 1. **Who is it for?** dev / QA / PM / client. This sets the tone and the level of detail.
@@ -45,7 +46,7 @@ Only after explicit confirmation run the script. Final answer = the script's two
 - **PM / client:** Problem it solves · What changes for the user · Still to decide
 - **Bug:** What happens · What should happen · Steps to reproduce · Where (env, route / command, Sentry link)
 
-When the change needs setup, add a **Deploy / setup** section: one-time commands on the server, cron entries,
+When the change needs setup (`python3 .claude/scripts/git/deploy_facts.py` lists it), add a **Deploy / setup** section: one-time commands on the server, cron entries,
 workers (queue + command + processes), new env vars. Same rules as the `slack` skill.
 
 ## Comment types

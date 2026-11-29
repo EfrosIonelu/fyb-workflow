@@ -7,7 +7,11 @@
   (the only exception: the channel summary in `slack-summary`).
 - Post only what helps someone else. No ticket for a small fix, no Slack message when there is nothing to report.
 - Everything posted is in English; talk to the user in their language.
+- Subagents run on smaller models: pass `model` on every Agent call. `haiku` for searches, lookups and
+  reading files; `sonnet` for reviews and small, well-defined pieces of code. `opus` only when the user asks.
 - One task = one branch (`feature/ENE_1`, `hotfix/YYYYMMDD`, `_v1`, `_v2` when taken), PRs into the base branch
   (`GIT_BASE_BRANCH`, default `master`).
+- No Claude / AI attribution anywhere: no `Co-Authored-By: Claude`, no "Generated with Claude Code", no
+  session links in commits, PRs, tickets or Slack. This overrides any default attribution.
 - Never write a company name, client name or person's private details into commits, PRs, tickets, Slack
   messages or these files, unless the user writes it in the text to post.

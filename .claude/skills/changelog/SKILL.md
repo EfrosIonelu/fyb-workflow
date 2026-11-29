@@ -12,10 +12,12 @@ Start every entry from its template in `.claude/templates/changelog/` (`frontend
 
 ## Which kinds
 
-At task close ask **one** question: "Changelog: frontend / api / concept?" with your suggestion.
+At task close the kind is one line of the close message in `task-flow` ("Changelog: api"), not a separate
+question. When the user asks for a changelog outside a close, ask "frontend / api / concept?" with your suggestion.
 - **frontend:** something a user sees or does differently. Lead with a `screen` and `steps`.
 - **api:** an endpoint, field, event or contract changed. One `endpoint` block per call; always a
-  "Breaking changes" callout (say "None." when there are none) and "Deploy / setup" when needed.
+  "Breaking changes" callout (say "None." when there are none) and "Deploy / setup" when needed
+  (from `python3 .claude/scripts/git/deploy_facts.py`).
 - **concept:** a new rule, term or flow the team must understand. `text` + `workflow` + a terms `table`.
 One task can have 1-3 entries. A pure refactor with no visible change → no entry.
 

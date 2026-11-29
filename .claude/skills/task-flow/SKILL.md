@@ -55,7 +55,7 @@ high level: one or two lines.
 Pick the case and offer it. Always: draft in the console → user approves → post. Nothing is posted without "ok".
 
 **Case 1: my ticket, finished.** The user created or owns the ticket and nobody waits on it.
-- Jira: optional short closing comment (ask).
+- Jira: optional short closing comment (a line in the close message).
 - Slack: a short "done" line is enough: ticket + title + PR link + ticket status.
 
 **Case 2: someone else continues it.** For example, the API is done and the frontend needs it.
@@ -71,8 +71,27 @@ about it. Only if the prompt asks for it.
 PR: at the end of every branch, offer the PR (`git-pr` skill). When the task is also announced, put the PR
 link in the same Slack message. Don't post twice.
 
+### One close message
+
+Never ask the closing questions one by one (PR? Jira? Slack? PR on Slack? changelog?). Send **one** message
+with every step and your suggestion, and leave out the lines that don't apply (service not configured, Case 3):
+
+~~~
+Close ENE-12:
+  Commit                 ENE-12: - feature: patient CSV import
+  PR → <base>            yes
+  Jira comment           yes (hand-over for frontend)
+  Slack                  yes (PR link in the same message)
+  Changelog              api
+OK? (or tell me what to change)
+~~~
+
+After "ok", write all the drafts and show them **together**, then post them after a second "ok". The user may
+change single lines ("no Slack", "changelog frontend too"); don't ask again about the ones they kept.
+
 ## How to ask
 
-- One question per message, short, with your suggestion first: "Post on Slack? (suggested: no)".
+- Outside the close (see "One close message"), one question per message, short, with your suggestion first:
+  "Create a Bug ticket, or just fix it? (suggested: just fix)".
 - Don't repeat a question the user already answered in this session.
 - Show the full draft that will be posted, in English. Talk to the user in their language.

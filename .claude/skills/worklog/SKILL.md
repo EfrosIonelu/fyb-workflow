@@ -22,7 +22,7 @@ All state of a piece of work lives in its history folder, never only in the conv
 |---|---|---|
 | start | `task.md` | "What I understood" in 2-5 lines + acceptance criteria, before any code |
 | plan ready | `plan.md` | files, steps, tests with priority (P1 first); wait for the user's OK |
-| after implementing | `review.md` | written by a **fresh subagent** that gets only `task.md`, `plan.md` and the diff, never the conversation; then fill "Triage" yourself |
+| after implementing | `review.md` | written by a **fresh subagent on `model: sonnet`** that gets only `task.md`, `plan.md` and the diff, never the conversation; then fill "Triage" yourself |
 | question for someone else | `log/questions.py add "..." --who "..." --task <folder> [--link <jira/slack url>]` | ask once, with your recommendation |
 | answer arrives / not needed | `log/questions.py answer Q-003 "..."` / `log/questions.py ignore Q-003 "reason"` | it moves into `questions_and_responses.md` |
 | close | `task.md` "Result" + `python3 .claude/scripts/log/tokens_report.py <folder>` | result = what was done, PR link, what is left |

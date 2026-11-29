@@ -16,7 +16,8 @@ python3 .claude/scripts/slack/history.py --since 2026-11-01 --until 2026-11-28
 ```
 
 If the user named a period, use it. Otherwise use the default and say which period it covers.
-If the script fails on scopes / membership, fall back to the Slack MCP `slack_read_channel` + `slack_read_thread`.
+If the script fails on scopes / membership and the Slack MCP is enabled, fall back to `slack_read_channel` +
+`slack_read_thread`. Otherwise tell the user which scope or membership is missing.
 
 ## 2. Write the summary
 

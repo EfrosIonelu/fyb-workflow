@@ -23,22 +23,39 @@ description: Branch naming and pull requests - every task on its own branch (fea
   `config.json` `git.base_branch`, default `master`.
 - `--create` switches to the new branch. Uncommitted changes go with it, and the script says so.
 
+## Commit message
+
+First line: the ticket key from the branch, then a colon. Then one line per change, `- <type>: <what>`.
+Types: `feature`, `fix`, `refactor`, `docs`, `test`, `chore`. English, from the reader's side.
+
+~~~
+ENE-12:
+- feature: patients can be imported from a CSV file
+- fix: pagination on the import errors list
+~~~
+
+- `feature/ENE_12` or `feature/ENE_12_v1` → `ENE-12:` (with a dash, so Jira links the commit).
+- `hotfix/20261201` (any suffix) → `Hotfix 20261201:`.
+- Other branch → its name (`my-branch:`); on the base branch itself, ask.
+- No `Co-Authored-By` or other Claude / AI trailer (see `CLAUDE.md`).
+- Show the message before committing; it is part of the close message in `task-flow`.
+
 ## Pull request
 
 Commit and push only when the user asks or agrees. Then:
 1. `git push -u origin <branch>`.
 2. Write `pr.md` in the scratchpad, **English**:
    - Title: `ENE-1 <ticket summary>`. Hotfix: `Hotfix: <what is fixed>`. The key in the title links the PR to Jira.
-   - Body: what changes (2-5 bullets, from the reader's side), how to test, deploy / setup if any (same
-     rules as the `slack` skill), `Jira: <link>`. No file lists, no story of the work.
+   - Body: what changes (2-5 bullets, from the reader's side), how to test, deploy / setup if any (from
+     `python3 .claude/scripts/git/deploy_facts.py`, same rules as the `slack` skill), `Jira: <link>`. No file lists, no story of the work, no "Generated with Claude Code" line.
 3. Show the title and body, wait for "ok", then run `pr_create.py`. Final answer = its two lines.
 4. GitHub not configured but `gh` is installed: `gh pr create --base <base> --title ... --body-file pr.md`.
    Neither one: give the user the branch name and the base.
 
 ## Slack note about the PR
 
-Only if Slack is configured. Ask once: "Post the PR on Slack?" Suggest **yes** when someone has to review or
-deploy it, or when it closes a ticket others wait on. Otherwise suggest **no**.
+Only if Slack is configured. Part of the close message in `task-flow`, not a separate question. Suggest
+**yes** when someone has to review or deploy it, or when it closes a ticket others wait on. Otherwise **no**.
 When the task itself is announced (case 1 / 2 in `task-flow`), the PR goes in that message. Don't post a second one.
 
 ~~~
