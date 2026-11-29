@@ -1,11 +1,11 @@
-// Tree + search + entry view. Data: window.FYB_DATA = {generated_at, entries: [...]} from data.js (docs_build.py).
+// Tree + search + entry view. Data: window.DOCS_DATA = {generated_at, entries: [...]} from data.js (scripts/docs/build.py).
 (function () {
-  const { esc, md } = FYB;
-  const data = window.FYB_DATA || { entries: [] };
+  const { esc, md } = DOCS;
+  const data = window.DOCS_DATA || { entries: [] };
   const entries = data.entries.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
   const KINDS = { frontend: "Frontend", api: "API", concept: "Concept" };
   const $tree = document.getElementById("tree"), $content = document.getElementById("content"), $search = document.getElementById("search");
-  let view = localStorage.getItem("fyb-view") || "kind";
+  let view = localStorage.getItem("docs-view") || "kind";
 
   // ---- search index: plain text of every entry ----
   const plain = (v) => v == null ? "" : typeof v === "string" ? v : Array.isArray(v) ? v.map(plain).join(" ") : typeof v === "object" ? Object.entries(v).filter(([k]) => !["type", "variant", "language", "open", "ordered", "x", "y"].includes(k)).map(([, x]) => plain(x)).join(" ") : String(v);
@@ -55,7 +55,7 @@
 
   // ---- content ----
   function renderBlock(b) {
-    const fn = FYB.blocks[b.type];
+    const fn = DOCS.blocks[b.type];
     return `<div class="block">${fn ? fn(b) : `<div class="callout warning">Unknown block type <code>${esc(b.type)}</code></div>`}</div>`;
   }
   function header(e) {
@@ -64,7 +64,7 @@
   }
   function renderEntry(e) {
     $content.innerHTML = header(e) + (e.sections || []).map((s) => `<h2>${esc(s.heading)}</h2>${(s.blocks || []).map(renderBlock).join("")}`).join("");
-    (FYB.afterRender || []).forEach((f) => f());
+    (DOCS.afterRender || []).forEach((f) => f());
     document.title = `${e.title} · Changelog`;
   }
   function renderHome() {
@@ -92,7 +92,7 @@
   document.querySelectorAll(".views button").forEach((btn) => {
     btn.classList.toggle("on", btn.dataset.view === view);
     btn.addEventListener("click", () => {
-      view = btn.dataset.view; localStorage.setItem("fyb-view", view);
+      view = btn.dataset.view; localStorage.setItem("docs-view", view);
       document.querySelectorAll(".views button").forEach((b) => b.classList.toggle("on", b === btn));
       route();
     });

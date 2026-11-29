@@ -1,4 +1,4 @@
-# fyb-workflow
+# dev-workflow
 
 A `.claude/` folder you copy into projects: skills, scripts and templates for working with
 Jira, Slack, GitHub and Sentry from Claude Code.
@@ -6,31 +6,65 @@ Jira, Slack, GitHub and Sentry from Claude Code.
 ## Quick start
 
 1. Copy `.claude/` and `.mcp.json` into the project.
-2. `cp .claude/project/.env.example .claude/project/.env` and fill in the tokens.
-3. Restart Claude Code, then `/mcp` → authenticate `atlassian` and `slack`.
+2. `cp .claude/project/.env.example .claude/project/.env` and fill in the services you use.
+   A service left empty is skipped: its skills don't run.
+3. `python3 .claude/scripts/status.py` shows what is configured.
+4. Restart Claude Code, then `/mcp` → authenticate `atlassian` and `slack` (optional, the scripts don't need it).
+
+## Flow
+
+`task-flow` runs at the start of every piece of work:
+
+| Work | Branch | Reported |
+|---|---|---|
+| Jira ticket | `feature/ENE_1` (`_v1`, `_v2` if taken) | Jira comment / Slack at the end, if someone needs it |
+| Bug worth tracking | `feature/<key>` | comment with the problem, then "fixed" on the same ticket |
+| Small fix | `hotfix/20261201` (`_v1`, …) | only the PR |
+| Local work | - | nothing, unless asked |
+
+Every post (Jira, Slack, PR) is shown first and sent only after "ok". PRs go into `GIT_BASE_BRANCH` (default `master`).
 
 ## Scripts (no model tokens)
 
 ```
-python3 .claude/scripts/jira_list.py --open --mine
-python3 .claude/scripts/jira_ticket.py ENE-3
-python3 .claude/scripts/mr_list.py
-python3 .claude/scripts/slack_post.py "message"
-python3 .claude/scripts/slack_history.py --days 7
-python3 .claude/scripts/sentry_list.py --limit 25
-python3 .claude/scripts/sentry_issue.py READI-CORE-1A
-python3 .claude/scripts/sentry_ignore.py READI-CORE-1A --reason "..."
-python3 .claude/scripts/sentry_resolve.py READI-CORE-1A
-python3 .claude/scripts/sentry_slack.py --env sandbox --period 24h --dry-run
+.claude/scripts/
+├── status.py                  which services are configured
+├── common/env.py              .env + config.json loading (shared)
+├── jira/      list.py · ticket.py · create.py · comment.py
+├── slack/     post.py · history.py
+├── sentry/    list.py · issue.py · ignore.py · resolve.py · to_slack.py
+├── github/    pr_list.py · pr_create.py
+├── git/       branch.py
+├── docs/      build.py · vendor_fetch.py
+└── log/       history_new.py · questions.py · tokens_report.py
+```
+
+```
+python3 .claude/scripts/status.py
+python3 .claude/scripts/jira/list.py --open --mine
+python3 .claude/scripts/jira/ticket.py ENE-3
+python3 .claude/scripts/git/branch.py ENE-1 --create
+python3 .claude/scripts/git/branch.py --hotfix --create
+python3 .claude/scripts/github/pr_create.py --title "ENE-1 ..." --body-file pr.md
+python3 .claude/scripts/github/pr_list.py
+python3 .claude/scripts/slack/post.py "message"
+python3 .claude/scripts/slack/history.py --days 7
+python3 .claude/scripts/sentry/list.py --limit 25
+python3 .claude/scripts/sentry/issue.py READI-CORE-1A
+python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
 ```
 
 ## Skills
 
-- `fyb-jira`: Jira tickets and comments
-- `fyb-slack`: channel announcements (functionality, API, one-time server commands, cron, workers, config)
-- `fyb-slack-summary`: summary of the channel, posted back to the channel
+- `task-flow`: start → work → close; when to create tickets, comment, post on Slack
+- `git-pr`: branch names, pull requests, PR note on Slack
+- `jira`: tickets and comments (problem, fixed, hand-over)
+- `slack`: channel announcements (done, hand-over, feature, server setup)
+- `slack-summary`: summary of the channel, posted back to the channel
+- `sentry`, `sentry-fix`, `sentry-slack`: Sentry errors: read, fix, post
+- `changelog`: changelog entries + HTML site
+- `worklog`: history of each task (task, plan, review, questions, tokens)
 
-Everything posted to Jira / GitHub / Slack is in English. General information only: what a feature does
-and how to run it, not who worked on it or what they ran.
+Everything posted to Jira / GitHub / Slack is in English. General rules for Claude: `.claude/CLAUDE.md`.
 
 Current version: `.claude/VERSION`.

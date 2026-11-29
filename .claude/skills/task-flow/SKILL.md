@@ -1,0 +1,78 @@
+---
+name: task-flow
+description: The working flow for every piece of work - at the start decide ticket or no ticket, branch, and whether anything will be reported; during the work, when a bug is found, offer a Jira comment or a new ticket; at the end, report (Jira comment, Slack message, PR) only what is worth reporting, always with the user's approval. Use at the start of any implementation work, when a bug is found, and when a task or fix is finished (in any language).
+---
+
+# task-flow
+
+The user is a senior developer working with a team. Write to Jira or Slack only when the post helps someone
+else. Never post just to have posted something.
+
+## 0. What is configured
+
+`python3 .claude/scripts/status.py` once per session. A service marked `skip` does not exist for this
+session. Do not use its skills, do not mention it in questions, and do not use an MCP server instead.
+- Jira not configured: no tickets, no comments. Branches still work (`hotfix/…` or a name the user gives).
+- Slack not configured: no announcements.
+- GitHub not configured: PRs only through `gh` if the user has it, otherwise tell the user the branch to open the PR from.
+
+## 1. Start: classify the work
+
+Decide from the prompt, then confirm in **one** short question with your suggestion. Skip the question when
+the prompt already says it.
+
+| Work | Ticket | Branch | Report |
+|---|---|---|---|
+| Jira ticket given (ENE-12) | read it: `jira/ticket.py ENE-12` | `feature/ENE_12` | at the end (step 3) |
+| New feature, no ticket yet | offer to create one (`jira` skill) | `feature/<new key>` | at the end |
+| Bug, worth tracking | offer: comment on an existing ticket, or a new Bug ticket | `feature/<key>` | problem now, fix at the end |
+| Small bug / quick fix | none. Don't offer a ticket | `hotfix/YYYYMMDD` | only the PR, if any |
+| Local work, refactor, exploring | none | stay, or ask | nothing, unless the prompt asks |
+
+Rules:
+- **Bug at the start:** only if Slack is configured, ask once: "Post this on Slack as well?" Default **no**
+  unless it affects other people (shared environment down, a blocked teammate, data issue).
+- Branch: `python3 .claude/scripts/git/branch.py ENE-12 --create` or `--hotfix --create`. An existing branch is
+  never reused: the script picks `_v1`, `_v2`, … See the `git-pr` skill.
+- Code changes → also start the history folder (`worklog` skill).
+
+## 2. During the work: a bug is found
+
+Only for a real problem that someone else should know about. A typo or a one-line fix you make anyway is not one.
+1. Say what you found in 2-3 lines (what fails, where, impact).
+2. If Jira is configured, ask **one** question:
+   - a related ticket exists → "Add a comment to ENE-12 with the problem?"
+   - none exists → "Create a Bug ticket, or just fix it?"
+3. Draft → show in full → wait for "ok" → post (`jira` skill).
+4. When the fix is done, write a short closing comment on the **same** ticket: what was wrong, what is fixed,
+   where it is (PR / branch). Ask first. This shows that the problem was raised and then fixed.
+
+Improvements: comment only when they change something others use (an API, a screen, a deploy step). Keep it
+high level: one or two lines.
+
+## 3. End: what to report
+
+Pick the case and offer it. Always: draft in the console → user approves → post. Nothing is posted without "ok".
+
+**Case 1: my ticket, finished.** The user created or owns the ticket and nobody waits on it.
+- Jira: optional short closing comment (ask).
+- Slack: a short "done" line is enough: ticket + title + PR link + ticket status.
+
+**Case 2: someone else continues it.** For example, the API is done and the frontend needs it.
+- Jira comment and Slack message with the details the other person needs: what is ready (routes with method,
+  params, response; commands; events), what they have to do, how to try it (env / URL), what is still open.
+- Add the ticket status and, if the last comment asked for something, say that it is done:
+  "API part done. The last comment (pagination on `/patients`) is done."
+- Mention the person (`@name` on Slack). Ask the user who it is if it is not clear.
+
+**Case 3: nothing to report.** No ticket, or no details anyone else needs → no Slack, no Jira, no question
+about it. Only if the prompt asks for it.
+
+PR: at the end of every branch, offer the PR (`git-pr` skill). When the task is also announced, put the PR
+link in the same Slack message. Don't post twice.
+
+## How to ask
+
+- One question per message, short, with your suggestion first: "Post on Slack? (suggested: no)".
+- Don't repeat a question the user already answered in this session.
+- Show the full draft that will be posted, in English. Talk to the user in their language.

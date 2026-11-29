@@ -1,6 +1,6 @@
 {
-  "jira": {
-    "url": "https://fybromania.atlassian.net"
+  "git": {
+    "base_branch": "master"
   },
   "sentry": {
     "org": "",
