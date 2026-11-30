@@ -67,7 +67,10 @@ if not a.create:
 
 start = f"origin/{base}" if git("rev-parse", "--verify", "--quiet", f"origin/{base}").returncode == 0 else base
 dirty = bool(git("status", "--porcelain").stdout.strip())
-git("switch", "-c", name, start, check=True)
+# --no-track: without it the new branch tracks origin/<base>, and a plain `git push` lands on the base branch
+git("switch", "--no-track", "-c", name, start, check=True)
+git("branch", "--unset-upstream")  # a deleted branch with the same name can leave its upstream in .git/config
 print(f"✓ on {name} (from {start}, PRs go into {base})")
+print(f"  first push: git push -u origin {name}")
 if dirty:
     print("note: uncommitted changes were carried over to the new branch")
