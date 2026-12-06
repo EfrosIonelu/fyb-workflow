@@ -16,9 +16,9 @@ session. Do not use its skills, do not mention it in questions, and do not use a
 - Slack not configured: no announcements.
 - GitHub not configured: PRs only through `gh` if the user has it, otherwise tell the user the branch to open the PR from.
 
-The same output lists the recommended plugins (`superpowers`, `graphify`):
+The same output lists the recommended plugins (`ponytail`, `superpowers`, `graphify`):
 - `missing` → ask the user **once**, in one message for both, with the install command the script prints and one
-  line on what each gives. Superpowers is installed by the user (`/plugin` commands); Graphify you may install
+  line on what each gives. Ponytail and Superpowers are installed by the user (`/plugin` commands); Graphify you may install
   yourself after their ok. Then go on with the task, don't wait for the install.
 - The user says no → `python3 .claude/scripts/status.py --decline <name>` and go on without it. Don't mention it again.
 - `declined` → never ask. Work without it (no Superpowers skills, no `graphify` commands).
@@ -26,7 +26,9 @@ The same output lists the recommended plugins (`superpowers`, `graphify`):
 ## 1. Start: classify the work
 
 Decide from the prompt, then confirm in **one** short question with your suggestion. Skip the question when
-the prompt already says it.
+the prompt already says it. The same question carries the size: **small** (Ponytail only, no plan, no
+subagents) or **big** (Superpowers process too). See "Plugins" in `CLAUDE.md`.
+Example: "Small fix, no ticket, `hotfix/20261206`, nothing to report. OK?"
 
 | Work | Ticket | Branch | Report |
 |---|---|---|---|

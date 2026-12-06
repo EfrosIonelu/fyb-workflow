@@ -2,7 +2,7 @@
 
 - Start of any code work: follow the `task-flow` skill (ticket or not, branch, what will be reported).
 - `python3 .claude/scripts/status.py` shows which services are configured and whether the recommended plugins
-  (Superpowers, Graphify) are installed. Missing → ask the user once to install them; a "no" is saved with
+  are installed (Ponytail, Superpowers, Graphify). Missing → ask the user once to install them; a "no" is saved with
   `status.py --decline <name>` and never asked again (see `task-flow`). A service that is not configured
   is skipped completely: no skill for it, no questions about it, no MCP replacement.
 - Nothing goes to Jira, Slack or GitHub without showing the full text first and getting an "ok"
@@ -24,23 +24,28 @@
 - Never write a company name, client name or person's private details into commits, PRs, tickets, Slack
   messages or these files, unless the user writes it in the text to post.
 
-## Superpowers and token efficiency
+## Plugins: Ponytail, Superpowers, Graphify
 
-- Do not automatically invoke Superpowers skills.
-- Do not inspect Superpowers documentation for routine tasks.
-- Prefer direct implementation for simple and well-defined tasks.
-- Use Superpowers only when the task genuinely benefits from
-  structured planning, complex debugging, architectural decisions,
-  or multi-step implementation.
-- Do not spawn subagents for tasks that can be efficiently
-  completed by the main agent.
-- Avoid redundant code reviews and repeated file reads.
-- Prefer cheaper models for simple delegated tasks.
-- Always respect explicit user requests to use Superpowers.
-- If the project has `graphify-out/`, use `graphify query` / `path` / `explain` to find code and its callers
-  before broad grep or reading many files. No graph → work as usual; don't build one without asking.
-- These instructions override default Superpowers workflows.
-- Plans for subagents: few, grouped tasks (about 4-5 per feature, e.g. entities, admin, import/export, API),
-  not one task per small piece. Every task starts a new agent with its own context.
+Ponytail decides how much code is written, Superpowers decides the process on big tasks, Graphify finds code.
+These rules override the plugins' own defaults (both say they come first; this file decides).
+
+- Size the task at the start (`task-flow` start question): **small** = CRUD, small bug fix, config, UI tweak,
+  one well-defined change; **big** = a feature over several files, architecture, a hard bug.
+- Small task: Ponytail only. No Superpowers skills, no plan, no subagents, no Superpowers docs.
+- Big task: Superpowers for the process (plan, systematic debugging, review), only when the user agrees;
+  Ponytail rules for the code itself (reuse, standard library, no new dependency for a few lines).
+- Tests: one small test for non-trivial logic (branch, loop, parser, money, security). Test-first (TDD) only
+  on big tasks or when the user asks. A bug fix gets a test that fails before the fix, when the code has tests.
+- Ponytail mode `full`. Not `ultra`: requirements from a ticket are not cut without asking the user.
+- Shortcuts are allowed when marked `shortcut: <the limit>, <when to upgrade>`; mention them at close.
+- The fresh review subagent (`worklog`) reviews against `task.md` and `plan.md`: missing requirements count,
+  not only extra code.
+- Subagents: only when they save real work. Plans for subagents: few, grouped tasks (about 4-5 per feature,
+  e.g. entities, admin, import/export, API), not one per small piece; each starts a new agent with its own context.
 - Each implementer brief gives the correct path to the spec, only the spec section the task needs,
   and 2-3 existing files to copy the pattern from, so the agent does not explore the project again.
+- Avoid redundant code reviews and repeated file reads. Prefer cheaper models for delegated work.
+- If the project has `graphify-out/`, use `graphify query` / `path` / `explain` to find code and its callers
+  before broad grep or reading many files. No graph → work as usual; don't build one without asking.
+- A plugin the user declined (`status.py` says `declined`) is not used and not mentioned.
+- Explicit user requests to use (or not use) a plugin always win.

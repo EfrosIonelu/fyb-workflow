@@ -19,8 +19,16 @@ Install these once per machine (user level, not in the project). `status.py` che
 Claude asks once. If you say no, it is saved in `~/.claude/workflow-declined.json` and not asked again
 (`python3 .claude/scripts/status.py --undecline graphify` to be asked again).
 
-- **Superpowers** - structured planning, debugging and review skills. Used only when a task needs it
-  (rules in `.claude/CLAUDE.md`).
+- **[Ponytail](https://github.com/DietrichGebert/ponytail)** - "lazy senior dev" rules: the smallest change that
+  solves the task, reuse before writing, no new dependency for a few lines. Always on (mode `full`). Needs Node.js.
+  Send the two lines as separate prompts:
+  ```
+  /plugin marketplace add DietrichGebert/ponytail
+  /plugin install ponytail@ponytail
+  ```
+  Useful: `/ponytail-review` (current diff), `/ponytail-debt` (all `shortcut:` comments), `/ponytail off` for one session.
+- **Superpowers** - structured planning, debugging and review skills. Used only on big tasks; small ones run on
+  Ponytail alone (rules in `.claude/CLAUDE.md`, "Plugins").
   ```
   /plugin marketplace add obra/superpowers-marketplace
   /plugin install superpowers@superpowers-marketplace

@@ -7,7 +7,7 @@ usage: status.py                      table of all services + recommended plugin
        status.py --decline graphify   the user doesn't want it: stop asking (saved for this user, all projects)
        status.py --undecline graphify ask again next time
 
-Recommended plugins (superpowers, graphify): "missing" means ask the user once to install them;
+Recommended plugins (ponytail, superpowers, graphify): "missing" means ask the user once to install them;
 "declined" means the user said no: don't ask and work without it.
 """
 import json
@@ -28,6 +28,8 @@ DETAIL = {
 HOME = Path.home() / ".claude"
 DECLINED = HOME / "workflow-declined.json"  # per user, outside the project: a "no" holds in every project
 PLUGINS = {
+    "ponytail": "/plugin marketplace add DietrichGebert/ponytail  then  /plugin install ponytail@ponytail"
+                "  (needs node on PATH)",
     "superpowers": "/plugin marketplace add obra/superpowers-marketplace  then  "
                    "/plugin install superpowers@superpowers-marketplace",
     "graphify": "uv tool install graphifyy && graphify install",
@@ -80,4 +82,6 @@ d = declined()
 for name, how in PLUGINS.items():
     state = ("ok" if installed(name) else f"declined {d[name]}" if name in d
              else f"missing  ask the user once to install: {how}")
+    if name == "ponytail" and state == "ok" and not shutil.which("node"):
+        state = "ok, but node is not on PATH: its hooks fail until Node.js is installed"
     print(f"{name:<12} {state}")
