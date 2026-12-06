@@ -13,6 +13,27 @@ Jira, Slack, GitHub and Sentry from Claude Code.
    ~1-1.5k tokens to every session. To turn them on: `cp .claude/templates/mcp.json .mcp.json`, restart
    Claude Code, then `/mcp` → authenticate `atlassian` and `slack`.
 
+## Recommended for everyone on the team
+
+Install these once per machine (user level, not in the project):
+
+- **Superpowers** - structured planning, debugging and review skills. Used only when a task needs it
+  (rules in `.claude/CLAUDE.md`).
+  ```
+  /plugin marketplace add obra/superpowers-marketplace
+  /plugin install superpowers@superpowers-marketplace
+  ```
+- **[Graphify](https://github.com/Graphify-Labs/graphify)** - turns the codebase into a knowledge graph that Claude
+  queries instead of reading and grepping files again every session. Code is parsed locally (tree-sitter, no
+  model, no upload). Needs Python 3.11+ and `uv` (or `pipx`).
+  ```
+  uv tool install graphifyy     # package name has two y's; other graphify* packages are not this one
+  graphify install              # sets it up for Claude Code
+  ```
+  In a project: `/graphify .` builds the graph into `graphify-out/` (`graph.html`, `GRAPH_REPORT.md`,
+  `graph.json`). Optional: `graphify hook install` rebuilds it on commit / checkout; after `git pull` run
+  `graphify update .`. Add `graphify-out/` to the project's `.gitignore`, unless the team decides to share one graph.
+
 New files under `.claude/` that are not in `.gitignore` are staged automatically (`git add`, never a commit)
 by a PostToolUse hook in `.claude/settings.json`.
 
