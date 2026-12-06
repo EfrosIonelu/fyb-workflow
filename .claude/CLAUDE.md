@@ -35,6 +35,8 @@
 - Avoid redundant code reviews and repeated file reads.
 - Prefer cheaper models for simple delegated tasks.
 - Always respect explicit user requests to use Superpowers.
+- If the project has `graphify-out/`, use `graphify query` / `path` / `explain` to find code and its callers
+  before broad grep or reading many files. No graph → work as usual; don't build one without asking.
 - These instructions override default Superpowers workflows.
 - Plans for subagents: few, grouped tasks (about 4-5 per feature, e.g. entities, admin, import/export, API),
   not one task per small piece. Every task starts a new agent with its own context.
