@@ -42,7 +42,7 @@ ENE-12:
 
 ## Pull request
 
-Commit and push only when the user asks or agrees. Then:
+Commits on the task branch are fine without asking. Push and PR only after the user's ok. Then:
 1. `git push -u origin <branch>`.
 2. Write `pr.md` in the scratchpad, **English**:
    - Title: `ENE-1 <ticket summary>`. Hotfix: `Hotfix: <what is fixed>`. The key in the title links the PR to Jira.
