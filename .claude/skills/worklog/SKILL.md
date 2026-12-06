@@ -11,9 +11,10 @@ All state of a piece of work lives in its history folder, never only in the conv
 ## Which folder
 
 - Work on a Jira ticket → `python3 .claude/scripts/log/history_new.py --jira ENE-3 --title "..."`
-  → `history/task-jira-ene-3/` (one folder per ticket, reused across days).
+  → `history/2026-12-06_ENE-3/` (one folder per ticket, reused across days; the date is the day it started).
 - Any other prompt that changes code → write the prompt verbatim to the scratchpad, then
-  `python3 .claude/scripts/log/history_new.py --prompt-file <file> --title "..."` → `history/prompt_YYYY-MM-DD_NN/`.
+  `python3 .claude/scripts/log/history_new.py --prompt-file <file> --title "..."` → `history/YYYY-MM-DD_<title-slug>/`
+  (`_v1`, `_v2` … when taken).
 - Questions, explanations, reading only → no folder.
 
 ## When to write what

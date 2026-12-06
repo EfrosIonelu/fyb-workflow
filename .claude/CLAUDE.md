@@ -10,7 +10,9 @@
 - Subagents run on smaller models: pass `model` on every Agent call. `haiku` for searches, lookups and
   reading files; `sonnet` for reviews and small, well-defined pieces of code. `opus` only when the user asks.
 - One task = one branch (`feature/ENE_1`, `hotfix/YYYYMMDD`, `_v1`, `_v2` when taken), PRs into the base branch
-  (`GIT_BASE_BRANCH`, default `master`).
+  (`GIT_BASE_BRANCH` in `.claude/project/.env`, else `git.base_branch` in `config.json`, default `master`).
+- Dated files and folders under `.claude/project/` (history, changelog, summaries) are named `YYYY-MM-DD_<text>`,
+  with `_v1`, `_v2` … when taken. The scripts pick the name; don't create them by hand.
 - No Claude / AI attribution anywhere: no `Co-Authored-By: Claude`, no "Generated with Claude Code", no
   session links in commits, PRs, tickets or Slack. This overrides any default attribution.
 - Never write a company name, client name or person's private details into commits, PRs, tickets, Slack

@@ -1,13 +1,15 @@
 ---
 name: changelog
-description: Write changelog entries (frontend / api / concept) for a finished task as JSON blocks and build the searchable HTML changelog site. Use when a task is closed, when the user asks what is new, asks for a changelog / release notes / documentation of a change, or wants the docs site built or copied into the project (in any language).
+description: Write changelog entries (frontend / api / concept) for a finished task as JSON blocks and build the searchable HTML changelog site. Use when a task is closed, when the user asks what is new, asks for a changelog / release notes / documentation of a change, wants the docs site built or copied into the project, or wants a summary of what was done since the last summary / in a period (in any language).
 ---
 
 # changelog
 
-Entries live in `.claude/project/changelog/<kind>/YYYY-MM-DD_<JIRA>.json` (no ticket → `YYYY-MM-DD_<slug>.json`).
+Entries live in `.claude/project/changelog/<kind>/YYYY-MM-DD_<JIRA>.json` (no ticket → `YYYY-MM-DD_<slug>.json`,
+`_v1`, `_v2` … when taken). The date in the name and `"date"` in the JSON must be the same (`build.py` checks it).
+Create every entry with `python3 .claude/scripts/docs/new_entry.py <kind> --jira ENE-12` (or `--title "..."`): it
+copies the template from `.claude/templates/changelog/`, fills the date and picks the free name.
 Images go in `.claude/project/changelog/img/` and are referenced as `img/<file>`.
-Start every entry from its template in `.claude/templates/changelog/` (`frontend.json`, `api.json`, `concept.json`).
 `all-blocks.json` is the reference for every block type and its fields.
 
 ## Which kinds
@@ -45,6 +47,13 @@ A new block type = a new file in `templates/docs-site/assets/blocks/`, its `<scr
 - `python3 .claude/scripts/docs/build.py` → `.claude/project/docs/index.html` (open from disk; tree, search with `/`).
 - `--out <dir>` copies the site into the project **only when the user asks**.
 - Diagrams need `python3 .claude/scripts/docs/vendor_fetch.py` once (downloads into the gitignored `vendor/`).
+
+## Summary of a period
+
+"What was done since the last summary" → `python3 .claude/scripts/log/summary.py` (or `--since 2026-11-01
+[--until 2026-11-30]`, `--dry-run` to only print). Plain text from the changelog entries, the history folders
+and the pending questions, saved in `.claude/project/summaries/YYYY-MM-DD_summary.md`; the next run starts where
+it stopped. Show its output as it is. Posting it anywhere follows the usual rule: show the text, wait for "ok".
 
 ## Writing rules
 

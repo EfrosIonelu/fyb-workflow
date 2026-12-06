@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Create a history folder from the templates and print its path.
 
-usage: log/history_new.py --jira ENE-3 [--title "..."]          -> project/history/task-jira-ene-3/
-       log/history_new.py --prompt-file p.txt [--title "..."]   -> project/history/prompt_2026-11-28_01/
-An existing Jira folder is reused (a ticket has one folder); missing files are added, none overwritten.
+usage: log/history_new.py --jira ENE-3 [--title "..."]          -> project/history/2026-12-06_ENE-3/
+       log/history_new.py --prompt-file p.txt [--title "..."]   -> project/history/2026-12-06_<title-slug>/
+Names follow common/names.py: YYYY-MM-DD_<text>, _v1, _v2 ... when taken. The date is the day the work started.
+An existing Jira folder (any date) is reused: a ticket has one folder; missing files are added, none overwritten.
 """
 import argparse
 import json
@@ -16,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.env import ROOT, get  # noqa: E402
+from common.names import dated, parse, slug  # noqa: E402
 
 TEMPLATES = ROOT / "templates" / "history"
 HISTORY = ROOT / "project" / "history"
@@ -36,16 +38,14 @@ except OSError:
 
 if a.jira:
     key = a.jira.upper()
-    folder = HISTORY / f"task-jira-{key.lower()}"
+    existing = sorted(f for f in HISTORY.glob("*") if f.is_dir() and (parse(f.name) or (0, ""))[1] == key)
+    folder = existing[0] if existing else dated(HISTORY, key, day=today)
     jira_url = get("JIRA_URL").rstrip("/")
     source = f"[{key}]({jira_url}/browse/{key})" if jira_url else key
     title = a.title or key
     files = FILES
 else:
-    n = 1
-    while (HISTORY / f"prompt_{today}_{n:02d}").exists():
-        n += 1
-    folder = HISTORY / f"prompt_{today}_{n:02d}"
+    folder = dated(HISTORY, slug(a.title), day=today)
     source = "prompt (no Jira ticket)"
     title = a.title or folder.name
     files = ["prompt.md"] + FILES

@@ -3,7 +3,7 @@
 history folder of their task (questions_and_responses.md) and leave pending.json.
 
 usage: log/questions.py                                        list pending (with links)
-       log/questions.py add "question" --who "Name (role)" --task task-jira-ene-3 [--link URL]
+       log/questions.py add "question" --who "Name (role)" --task 2026-12-06_ENE-3 [--link URL]
        log/questions.py answer Q-003 "the answer"
        log/questions.py ignore Q-003 "reason"
 """
@@ -58,7 +58,7 @@ sub = p.add_subparsers(dest="cmd")
 s = sub.add_parser("add")
 s.add_argument("question")
 s.add_argument("--who", required=True)
-s.add_argument("--task", required=True, help="history folder name, e.g. task-jira-ene-3")
+s.add_argument("--task", required=True, help="history folder name, e.g. 2026-12-06_ENE-3")
 s.add_argument("--link", default="")
 for name in ("answer", "ignore"):
     s = sub.add_parser(name)

@@ -6,7 +6,7 @@ usage: docs/build.py                  -> .claude/project/docs/index.html (open i
        docs/build.py --check          validate the entries only, build nothing
 
 Every entry is validated: kind matches its folder, required fields, known block types and their required
-fields. Errors are listed with file and block index; nothing is written when there is an error.
+fields, file name YYYY-MM-DD_<key>[_vN].json with the same date as "date". Errors are listed with file and block index; nothing is written when there is an error.
 """
 import argparse
 import json
@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from common.env import ROOT, get  # noqa: E402
+from common.names import parse  # noqa: E402
 
 SITE = ROOT / "templates" / "docs-site"
 CATALOG = ROOT / "templates" / "changelog" / "all-blocks.json"
@@ -54,6 +55,11 @@ for kind in KINDS:
             errors.append(f"{rel}: kind '{e.get('kind')}' but folder is '{kind}'")
         if e.get("date") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", e["date"]):
             errors.append(f"{rel}: date must be YYYY-MM-DD")
+        named = parse(f.stem)
+        if not named:
+            errors.append(f"{rel}: file name must be YYYY-MM-DD_<JIRA or slug>[_vN].json")
+        elif e.get("date") and named[0] != e["date"]:
+            errors.append(f"{rel}: date in the file name ({named[0]}) differs from \"date\" ({e['date']})")
         for si, s in enumerate(e.get("sections") or []):
             for bi, b in enumerate(s.get("blocks") or []):
                 where = f"{rel}: sections[{si}].blocks[{bi}]"

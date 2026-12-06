@@ -40,8 +40,8 @@ Every post (Jira, Slack, PR) is shown first and sent only after "ok". PRs go int
 ├── sentry/    list.py · issue.py · ignore.py · resolve.py · to_slack.py
 ├── github/    pr_list.py · pr_create.py
 ├── git/       branch.py · deploy_facts.py · auto_add.py (hook)
-├── docs/      build.py · vendor_fetch.py
-└── log/       history_new.py · questions.py · tokens_report.py
+├── docs/      build.py · new_entry.py · vendor_fetch.py
+└── log/       history_new.py · questions.py · tokens_report.py · summary.py
 ```
 
 ```
@@ -68,7 +68,7 @@ python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
 - `slack`: channel announcements (done, hand-over, feature, server setup)
 - `slack-summary`: summary of the channel, posted back to the channel
 - `sentry`, `sentry-fix`, `sentry-slack`: Sentry errors: read, fix, post
-- `changelog`: changelog entries + HTML site
+- `changelog`: changelog entries + HTML site + summary since the last summary
 - `worklog`: history of each task (task, plan, review, questions, tokens)
 
 Everything posted to Jira / GitHub / Slack is in English. General rules for Claude: `.claude/CLAUDE.md`.
