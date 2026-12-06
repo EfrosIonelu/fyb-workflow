@@ -16,6 +16,13 @@ session. Do not use its skills, do not mention it in questions, and do not use a
 - Slack not configured: no announcements.
 - GitHub not configured: PRs only through `gh` if the user has it, otherwise tell the user the branch to open the PR from.
 
+The same output lists the recommended plugins (`superpowers`, `graphify`):
+- `missing` → ask the user **once**, in one message for both, with the install command the script prints and one
+  line on what each gives. Superpowers is installed by the user (`/plugin` commands); Graphify you may install
+  yourself after their ok. Then go on with the task, don't wait for the install.
+- The user says no → `python3 .claude/scripts/status.py --decline <name>` and go on without it. Don't mention it again.
+- `declined` → never ask. Work without it (no Superpowers skills, no `graphify` commands).
+
 ## 1. Start: classify the work
 
 Decide from the prompt, then confirm in **one** short question with your suggestion. Skip the question when

@@ -1,7 +1,9 @@
 # Team workflow
 
 - Start of any code work: follow the `task-flow` skill (ticket or not, branch, what will be reported).
-- `python3 .claude/scripts/status.py` shows which services are configured. A service that is not configured
+- `python3 .claude/scripts/status.py` shows which services are configured and whether the recommended plugins
+  (Superpowers, Graphify) are installed. Missing → ask the user once to install them; a "no" is saved with
+  `status.py --decline <name>` and never asked again (see `task-flow`). A service that is not configured
   is skipped completely: no skill for it, no questions about it, no MCP replacement.
 - Nothing goes to Jira, Slack or GitHub without showing the full text first and getting an "ok"
   (the only exception: the channel summary in `slack-summary`).

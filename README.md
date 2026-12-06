@@ -15,7 +15,9 @@ Jira, Slack, GitHub and Sentry from Claude Code.
 
 ## Recommended for everyone on the team
 
-Install these once per machine (user level, not in the project):
+Install these once per machine (user level, not in the project). `status.py` checks them; when one is missing
+Claude asks once. If you say no, it is saved in `~/.claude/workflow-declined.json` and not asked again
+(`python3 .claude/scripts/status.py --undecline graphify` to be asked again).
 
 - **Superpowers** - structured planning, debugging and review skills. Used only when a task needs it
   (rules in `.claude/CLAUDE.md`).
