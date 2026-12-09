@@ -32,6 +32,9 @@ These rules override the plugins' own defaults (both say they come first; this f
 - Size the task at the start (`task-flow` start question): **small** = CRUD, small bug fix, config, UI tweak,
   one well-defined change; **big** = a feature over several files, architecture, a hard bug.
 - Small task: Ponytail only. No Superpowers skills, no plan, no subagents, no Superpowers docs.
+- History and changelog are mandatory for every code change, small or big, with or without Ponytail / Superpowers:
+  the history folder (`worklog`) before the first edit, the changelog entry (`changelog`) at close.
+  Never skipped to go faster; "no plan" on a small task does not mean no history.
 - Big task: Superpowers for the process (plan, systematic debugging, review), only when the user agrees;
   Ponytail rules for the code itself (reuse, standard library, no new dependency for a few lines).
 - Tests: one small test for non-trivial logic (branch, loop, parser, money, security). Test-first (TDD) only

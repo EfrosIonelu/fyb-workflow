@@ -43,7 +43,8 @@ Rules:
   unless it affects other people (shared environment down, a blocked teammate, data issue).
 - Branch: `python3 .claude/scripts/git/branch.py ENE-12 --create` or `--hotfix --create`. An existing branch is
   never reused: the script picks `_v1`, `_v2`, … See the `git-pr` skill.
-- Code changes → also start the history folder (`worklog` skill).
+- Code changes → start the history folder (`worklog` skill) before the first edit. Mandatory for every task,
+  small or big, whatever plugin is used (Ponytail, Superpowers); never skipped to go faster.
 
 ## 2. During the work: a bug is found
 
@@ -75,7 +76,7 @@ Pick the case and offer it. Always: draft in the console → user approves → p
 - Mention the person (`@name` on Slack). Ask the user who it is if it is not clear.
 
 **Case 3: nothing to report.** No ticket, or no details anyone else needs → no Slack, no Jira, no question
-about it. Only if the prompt asks for it.
+about it. Only if the prompt asks for it. History and changelog are still written.
 
 PR: at the end of every branch, offer the PR (`git-pr` skill). When the task is also announced, put the PR
 link in the same Slack message. Don't post twice.
@@ -83,7 +84,8 @@ link in the same Slack message. Don't post twice.
 ### One close message
 
 Never ask the closing questions one by one (PR? Jira? Slack? PR on Slack? changelog?). Send **one** message
-with every step and your suggestion, and leave out the lines that don't apply (service not configured, Case 3):
+with every step and your suggestion, and leave out the lines that don't apply (service not configured, Case 3).
+The `Changelog` line is never left out when code changed, and `task.md` "Result" is filled at every close:
 
 ~~~
 Close ENE-12:

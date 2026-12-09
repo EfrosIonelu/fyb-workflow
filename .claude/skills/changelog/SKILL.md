@@ -21,7 +21,8 @@ question. When the user asks for a changelog outside a close, ask "frontend / ap
   "Breaking changes" callout (say "None." when there are none) and "Deploy / setup" when needed
   (from `python3 .claude/scripts/git/deploy_facts.py`).
 - **concept:** a new rule, term or flow the team must understand. `text` + `workflow` + a terms `table`.
-One task can have 1-3 entries. A pure refactor with no visible change → no entry.
+One task can have 1-3 entries. Every task that changes code gets at least one entry, small or big, whatever plugin is used (a refactor with no
+visible change gets a short `concept` entry). Written at close, never skipped to go faster.
 
 ## Blocks
 

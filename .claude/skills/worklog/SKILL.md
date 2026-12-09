@@ -10,6 +10,9 @@ All state of a piece of work lives in its history folder, never only in the conv
 
 ## Which folder
 
+Every prompt that changes code gets a folder, small or big, with Ponytail or Superpowers. Create it before
+the first edit; never skip it to go faster.
+
 - Work on a Jira ticket → `python3 .claude/scripts/log/history_new.py --jira ENE-3 --title "..."`
   → `history/2026-12-06_ENE-3/` (one folder per ticket, reused across days; the date is the day it started).
 - Any other prompt that changes code → write the prompt verbatim to the scratchpad, then
