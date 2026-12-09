@@ -87,7 +87,7 @@ python3 .claude/scripts/github/pr_list.py
 python3 .claude/scripts/slack/post.py "message"
 python3 .claude/scripts/slack/history.py --days 7
 python3 .claude/scripts/sentry/list.py --limit 25
-python3 .claude/scripts/sentry/issue.py READI-CORE-1A
+python3 .claude/scripts/sentry/issue.py APP-CORE-1A
 python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
 ```
 

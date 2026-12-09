@@ -7,7 +7,7 @@ the title, a short intro (route / command it fails on, how often, when last, use
 
 notes.json (optional, written by Claude, English):
   {"summary": "Two new errors on sandbox, both in the weather API ...",
-   "issues": {"READI-STAGING-E4": "Off-by-one in the forecast loop; asks for one day too many.", ...}}
+   "issues": {"APP-STAGING-E4": "Off-by-one in the forecast loop; asks for one day too many.", ...}}
 """
 import argparse
 import json

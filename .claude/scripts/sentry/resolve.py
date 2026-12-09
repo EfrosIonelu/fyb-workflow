@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Mark a Sentry issue as resolved (after the fix is merged / deployed). Reopen with --unresolve.
 
-  python3 sentry/resolve.py READI-STAGING-E4
-  python3 sentry/resolve.py READI-STAGING-E4 --next-release   # resolved once the next release is seen
-  python3 sentry/resolve.py READI-STAGING-E4 --unresolve
+  python3 sentry/resolve.py APP-STAGING-E4
+  python3 sentry/resolve.py APP-STAGING-E4 --next-release   # resolved once the next release is seen
+  python3 sentry/resolve.py APP-STAGING-E4 --unresolve
 """
 import argparse
 import sys

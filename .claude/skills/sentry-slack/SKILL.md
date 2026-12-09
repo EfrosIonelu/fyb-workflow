@@ -24,8 +24,8 @@ python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --notes <n
 3. **Write `notes.json` in the scratchpad**, English:
    ```json
    {"summary": "2 new errors on sandbox in the weather API. Both return 500 to the caller.",
-    "issues": {"READI-STAGING-E4": "Forecast loop reads one day past the end of the list. Fails on every call.",
-               "READI-STAGING-E5": "`c` is not validated; non-numeric input crashes instead of returning 400."}}
+    "issues": {"APP-STAGING-E4": "Forecast loop reads one day past the end of the list. Fails on every call.",
+               "APP-STAGING-E5": "`c` is not validated; non-numeric input crashes instead of returning 400."}}
    ```
    - `summary`: 1-2 sentences. What's new, what's the impact, what's most urgent. Slack mrkdwn allowed.
    - per issue: one sentence, a mini intro in plain words: what fails, the cause, the impact. The route /
@@ -37,15 +37,15 @@ python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --notes <n
 ## What the card looks like
 
 ```
-Sentry: 2 open errors · readi-staging · sandbox · last 24h
+Sentry: 2 open errors · app-staging · sandbox · last 24h
 12 events · 3 users affected · Open in Sentry
 <summary>
 ──────────
-🔴 READI-STAGING-E4  IndexError: list index out of range         [View]
+🔴 APP-STAGING-E4  IndexError: list index out of range         [View]
    Route `GET /forecast` · 12 events in 2d (~6/day) · last 5m ago · 3 users
    Forecast loop reads one day past the end of the list.
 
-🔴 READI-STAGING-E7  RuntimeError: lock timeout                    [View]
+🔴 APP-STAGING-E7  RuntimeError: lock timeout                    [View]
    Command `app:sync-patients` · once · last 1h ago
    Nightly sync waits on a lock held by the import worker.
 ```

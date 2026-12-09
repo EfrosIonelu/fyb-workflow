@@ -48,7 +48,7 @@ def call(cfg, method, path, body=None, query=None):
 
 
 def resolve_issue(cfg, ref):
-    """Accepts a numeric id, a short id (READI-CORE-1A) or any Sentry issue URL. Returns the issue dict."""
+    """Accepts a numeric id, a short id (APP-CORE-1A) or any Sentry issue URL. Returns the issue dict."""
     ref = ref.strip()
     m = re.search(r"/issues/(\d+)", ref)
     if m:

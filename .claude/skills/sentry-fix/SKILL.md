@@ -1,6 +1,6 @@
 ---
 name: sentry-fix
-description: Show the open Sentry errors and fix them one by one - explain the cause in the code, propose a fix, apply it after confirmation, verify, then mark the issue resolved in Sentry. Use when the user wants to see / fix Sentry errors ("arata-mi erorile", "hai sa reparam erorile", "fix READI-STAGING-E4") or pastes a Sentry link to fix (in any language).
+description: Show the open Sentry errors and fix them one by one - explain the cause in the code, propose a fix, apply it after confirmation, verify, then mark the issue resolved in Sentry. Use when the user wants to see / fix Sentry errors ("arata-mi erorile", "hai sa reparam erorile", "fix APP-STAGING-E4") or pastes a Sentry link to fix (in any language).
 ---
 
 # sentry-fix

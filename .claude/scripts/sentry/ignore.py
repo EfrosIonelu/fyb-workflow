@@ -2,11 +2,11 @@
 """Ignore Sentry issues. By default only locally (sentry_ignore.json): the issue stays untouched in Sentry,
 our lists just skip it. --in-sentry also archives it in Sentry for everyone.
 
-  python3 sentry/ignore.py READI-CORE-1A --reason "known, bot traffic"
+  python3 sentry/ignore.py APP-CORE-1A --reason "known, bot traffic"
   python3 sentry/ignore.py --match "Connection refused" --reason "local docker down"   # by title/culprit text
-  python3 sentry/ignore.py READI-CORE-1A --in-sentry          # also archive in Sentry
+  python3 sentry/ignore.py APP-CORE-1A --in-sentry          # also archive in Sentry
   python3 sentry/ignore.py --list
-  python3 sentry/ignore.py --remove READI-CORE-1A             # or the --match text
+  python3 sentry/ignore.py --remove APP-CORE-1A             # or the --match text
 """
 import argparse
 import sys

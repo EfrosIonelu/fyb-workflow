@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Show one Sentry issue with its latest event: exception, in-app stack trace, request, tags.
 
-  python3 sentry/issue.py READI-CORE-1A
+  python3 sentry/issue.py APP-CORE-1A
   python3 sentry/issue.py 6123456789
   python3 sentry/issue.py "https://<org>.sentry.io/issues/6123456789/?project=..."
-  python3 sentry/issue.py READI-CORE-1A --full     # all frames, not only in-app
+  python3 sentry/issue.py APP-CORE-1A --full     # all frames, not only in-app
 """
 import argparse
 import sys

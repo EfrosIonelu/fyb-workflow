@@ -1,0 +1,21 @@
+{
+  "kind": "concept",
+  "date": "2026-12-09",
+  "title": "Neutral example IDs",
+  "summary": "Example Sentry IDs in skills, scripts and README no longer carry a client or project name.",
+  "tags": ["sentry", "docs"],
+  "sections": [
+    {
+      "heading": "The idea",
+      "blocks": [
+        {"type": "text", "text": "Examples use neutral IDs: `APP-STAGING-E4`, `APP-CORE-1A`, project `app-staging`. This follows the rule in `CLAUDE.md`: no company or client name in these files."}
+      ]
+    },
+    {
+      "heading": "Terms",
+      "blocks": [
+        {"type": "table", "columns": ["Term", "Meaning"], "rows": [["APP-…", "placeholder prefix for a Sentry short id in examples"]]}
+      ]
+    }
+  ]
+}
