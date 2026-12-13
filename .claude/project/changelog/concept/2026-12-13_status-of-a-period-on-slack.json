@@ -1,0 +1,69 @@
+{
+  "kind": "concept",
+  "date": "2026-12-13",
+  "title": "Status of a period on Slack",
+  "summary": "A status of what was done in a period (tasks and hotfixes, from the changelog) is posted on Slack after it is shown and approved; it replaces the summary of the channel discussions.",
+  "tags": [
+    "slack",
+    "status",
+    "changelog"
+  ],
+  "sections": [
+    {
+      "heading": "The idea",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The team learns what was worked on from one Slack message per period (a sprint, a month, since a date). It is built from the changelog, so nobody has to write on Slack first. The monthly local summary stays in `.claude/project/summaries/`, now condensed by Claude so it stays short."
+        }
+      ]
+    },
+    {
+      "heading": "How it works",
+      "blocks": [
+        {
+          "type": "workflow",
+          "mermaid": "flowchart LR\n  A[period from the user] --> B[summary.py --dry-run]\n  B --> C[tasks + hotfixes + in progress]\n  C --> D[shown in the console]\n  D -- ok --> E[slack/post.py]"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Ask Claude: \"post the status since 1 September\".",
+            "Read the message in the console, change lines if needed.",
+            "Answer \"ok\": it is posted on the team channel."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Terms",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Term",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Task",
+              "a changelog entry with a Jira key, shown as a link"
+            ],
+            [
+              "Hotfix",
+              "a changelog entry without a Jira key"
+            ],
+            [
+              "In progress",
+              "a history folder that is not done yet"
+            ],
+            [
+              "Monthly summary",
+              "local file from `log/summary.py`, condensed by Claude"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

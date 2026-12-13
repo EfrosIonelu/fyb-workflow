@@ -54,7 +54,10 @@ A new block type = a new file in `templates/docs-site/assets/blocks/`, its `<scr
 "What was done since the last summary" → `python3 .claude/scripts/log/summary.py` (or `--since 2026-11-01
 [--until 2026-11-30]`, `--dry-run` to only print). Plain text from the changelog entries, the history folders
 and the pending questions, saved in `.claude/project/summaries/YYYY-MM-DD_summary.md`; the next run starts where
-it stopped. Show its output as it is. Posting it anywhere follows the usual rule: show the text, wait for "ok".
+it stopped. The raw file gets long (a month = many entries): right after it is saved, rewrite the file's body
+yourself into a short summary for the team - one line per change, grouped by area, tasks (Jira key) apart from
+hotfixes, deploy steps and open questions kept - and keep the last `<!-- covered: ... -->` line unchanged (the
+next run starts from it). Show the result. A status of a period on Slack → `slack-status` skill.
 
 ## Writing rules
 

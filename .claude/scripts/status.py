@@ -37,7 +37,7 @@ PLUGINS = {
     "graphify": "uv tool install graphifyy && graphify install",
 }
 # skill -> services it needs; git-pr also works with only `gh` installed
-SKILL_NEEDS = {"jira": ["jira"], "slack": ["slack"], "slack-summary": ["slack"], "sentry": ["sentry"],
+SKILL_NEEDS = {"jira": ["jira"], "slack": ["slack"], "slack-status": ["slack"], "sentry": ["sentry"],
                "sentry-fix": ["sentry"], "sentry-slack": ["sentry", "slack"], "git-pr": ["github"]}
 
 

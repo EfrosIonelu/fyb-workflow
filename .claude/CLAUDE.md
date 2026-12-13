@@ -9,8 +9,7 @@
   (`status.py --skills off`) or keep them (`--skills keep`). To bring one back: copy `.claude/skills/<name>` from
   `workflow.source` (`config.json`) at the commit where `.claude/VERSION` = `workflow.version` (tag `v<version>`
   if it exists), then move it from `skills_off` to `skills_keep`.
-- Nothing goes to Jira, Slack or GitHub without showing the full text first and getting an "ok"
-  (the only exception: the channel summary in `slack-summary`).
+- Nothing goes to Jira, Slack or GitHub without showing the full text first and getting an "ok".
 - Post only what helps someone else. No ticket for a small fix, no Slack message when there is nothing to report.
 - Everything posted is in English; talk to the user in their language.
 - Subagents run on smaller models: pass `model` on every Agent call. `haiku` for searches, lookups and

@@ -27,18 +27,3 @@ def api(token, method, body, soft=False):
         sys.exit(f"Slack {method}: {res.get('error')}{hint}")
     return res
 
-
-def channel_id(token, channel):
-    """SLACK_CHANNEL may be a name or an id (C…/G…). History calls need the id."""
-    if channel[:1] in "CG" and channel[1:].isalnum() and channel.isupper():
-        return channel
-    cursor = ""
-    while True:
-        res = api(token, "conversations.list", {"types": "public_channel,private_channel", "limit": 1000,
-                                                "exclude_archived": True, "cursor": cursor})
-        for c in res["channels"]:
-            if c["name"] == channel:
-                return c["id"]
-        cursor = res.get("response_metadata", {}).get("next_cursor")
-        if not cursor:
-            sys.exit(f"Channel #{channel} not found (is the bot a member? put the C… id in SLACK_CHANNEL)")

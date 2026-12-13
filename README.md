@@ -67,7 +67,7 @@ Every post (Jira, Slack, PR) is shown first and sent only after "ok". PRs go int
 ├── status.py                  which services are configured
 ├── common/env.py              .env + config.json loading (shared)
 ├── jira/      list.py · ticket.py · create.py · comment.py
-├── slack/     post.py · history.py
+├── slack/     post.py
 ├── sentry/    list.py · issue.py · ignore.py · resolve.py · to_slack.py
 ├── github/    pr_list.py · pr_create.py
 ├── git/       branch.py · deploy_facts.py · auto_add.py (hook)
@@ -85,7 +85,6 @@ python3 .claude/scripts/git/deploy_facts.py
 python3 .claude/scripts/github/pr_create.py --title "ENE-1 ..." --body-file pr.md
 python3 .claude/scripts/github/pr_list.py
 python3 .claude/scripts/slack/post.py "message"
-python3 .claude/scripts/slack/history.py --days 7
 python3 .claude/scripts/sentry/list.py --limit 25
 python3 .claude/scripts/sentry/issue.py APP-CORE-1A
 python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
@@ -97,7 +96,7 @@ python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
 - `git-pr`: branch names, pull requests, PR note on Slack
 - `jira`: tickets and comments (problem, fixed, hand-over)
 - `slack`: channel announcements (done, hand-over, feature, server setup)
-- `slack-summary`: summary of the channel, posted back to the channel
+- `slack-status`: status of a period (tasks + hotfixes from the changelog), posted on Slack after "ok"
 - `sentry`, `sentry-fix`, `sentry-slack`: Sentry errors: read, fix, post
 - `changelog`: changelog entries + HTML site + summary since the last summary
 - `worklog`: history of each task (task, plan, review, questions, tokens)
