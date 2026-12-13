@@ -9,3 +9,4 @@ __pycache__/
 # docs site: downloaded libraries + built output (rebuild with scripts)
 .claude/templates/docs-site/assets/vendor/
 .claude/project/docs/
+/forCopy/
