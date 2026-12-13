@@ -18,6 +18,7 @@ condenses the saved file because the raw one gets too long. Not included: auto-p
 ## Result
 `slack-status` replaces `slack-summary`; collection reuses `log/summary.py --dry-run`, posting reuses `slack/post.py`.
 Removed the channel reader (`slack/history.py`, `channel_id`), Slack bot needs only `chat:write`. Committed on master.
+2026-12-13: hotfix line = title + what it is about, no link (user).
 
 ## Tokens
 tokens: 603k (opus-5-5 603k) · output 5k · cache read 99% · 0 subagents · ~$0.27

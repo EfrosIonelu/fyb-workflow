@@ -27,7 +27,8 @@ source; "Work done" only adds what has no entry yet or is still in progress.
 
 - **Tasks** = entries with a Jira key. One line each: key as link (`<JIRA_URL/browse/ENE-12|ENE-12>`, `JIRA_URL`
   from `.env`) + what it gives, in a few words.
-- **Hotfixes** = everything without a key. One short line each. Many small ones on the same area → one line.
+- **Hotfixes** = everything without a key: no link, only the title and what it is about (`title - what it fixes or
+  gives`), one line each. Many small ones on the same area → one line.
 - **In progress** = history folders not done, title only.
 - **Server setup** = the "Deploy / setup" lines, if any.
 - Long period (many entries): group lines by area with a bold label; still one line per item, no paragraphs.
@@ -40,8 +41,8 @@ source; "Work done" only adds what has no entry yet or is still in progress.
 • <https://example.atlassian.net/browse/ENE-15|ENE-15> Invoices export to PDF
 
 *Hotfixes*
-• Login no longer fails for emails with uppercase letters
-• Unused skills can be removed per project
+• Login with uppercase emails - accounts with uppercase letters in the email can log in again
+• Unused skills - skills of services a project doesn't use can be deleted once
 
 *In progress*
 • Payments retry
