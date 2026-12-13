@@ -1,0 +1,79 @@
+{
+  "kind": "concept",
+  "date": "2026-12-13",
+  "title": "Unused skills removed per project",
+  "summary": "Skills of services a project does not use (Jira, Slack, Sentry, GitHub) can be deleted once, so they don't load in every session or fire by mistake.",
+  "tags": [
+    "skills",
+    "setup",
+    "status.py"
+  ],
+  "sections": [
+    {
+      "heading": "The idea",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every installed skill puts its description into each Claude session. A project without Sentry does not need `sentry`, `sentry-fix` and `sentry-slack`. `status.py` now lists those skills and Claude asks **once** whether to delete them."
+        }
+      ]
+    },
+    {
+      "heading": "How it works",
+      "blocks": [
+        {
+          "type": "workflow",
+          "mermaid": "flowchart LR\n  A[status.py] --> B{service not configured?}\n  B -- yes --> C[ask once]\n  C -- delete --> D[--skills off: delete + record in config.json]\n  C -- keep --> E[--skills keep: never ask again]"
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "python3 .claude/scripts/status.py               # 'skills' line lists the unused ones\npython3 .claude/scripts/status.py --skills off  # delete them, save in config.json\npython3 .claude/scripts/status.py --skills keep # keep them, stop asking"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "text": "To bring one back, copy `.claude/skills/<name>` from `workflow.source` at `workflow.version` (both in `config.json`) and move it from `skills_off` to `skills_keep`. A new copy of `.claude/` also brings them back; the question then comes again."
+        }
+      ]
+    },
+    {
+      "heading": "Terms",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Skill",
+            "Deleted when"
+          ],
+          "rows": [
+            [
+              "jira",
+              "Jira not configured"
+            ],
+            [
+              "slack, slack-summary",
+              "Slack not configured"
+            ],
+            [
+              "sentry, sentry-fix",
+              "Sentry not configured"
+            ],
+            [
+              "sentry-slack",
+              "Sentry or Slack not configured"
+            ],
+            [
+              "git-pr",
+              "GitHub not configured and `gh` not installed"
+            ],
+            [
+              "task-flow, worklog, changelog",
+              "never (core)"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

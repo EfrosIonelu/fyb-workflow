@@ -23,6 +23,10 @@ The same output lists the recommended plugins (`ponytail`, `superpowers`, `graph
 - The user says no → `python3 .claude/scripts/status.py --decline <name>` and go on without it. Don't mention it again.
 - `declined` → never ask. Work without it (no Superpowers skills, no `graphify` commands).
 
+A `skills` line lists the skills of services that are not configured. Ask once, in the same message as the
+plugins: "Delete the unused skills X, Y? They can be brought back from git." Yes → `status.py --skills off`,
+no → `status.py --skills keep`.
+
 ## 1. Start: classify the work
 
 Decide from the prompt, then confirm in **one** short question with your suggestion. Skip the question when

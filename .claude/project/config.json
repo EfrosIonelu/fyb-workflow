@@ -25,5 +25,10 @@
       "cache_read": 0.01,
       "cache_write": 0.2
     }
+  },
+  "workflow": {
+    "source": "https://github.com/EfrosIonelu/fyb-workflow.git",
+    "skills_off": [],
+    "skills_keep": []
   }
 }

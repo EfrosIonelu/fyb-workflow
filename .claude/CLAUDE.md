@@ -5,6 +5,10 @@
   are installed (Ponytail, Superpowers, Graphify). Missing → ask the user once to install them; a "no" is saved with
   `status.py --decline <name>` and never asked again (see `task-flow`). A service that is not configured
   is skipped completely: no skill for it, no questions about it, no MCP replacement.
+- `status.py` also lists the skills of services that are not configured: ask the user once whether to delete them
+  (`status.py --skills off`) or keep them (`--skills keep`). To bring one back: copy `.claude/skills/<name>` from
+  `workflow.source` (`config.json`) at the commit where `.claude/VERSION` = `workflow.version` (tag `v<version>`
+  if it exists), then move it from `skills_off` to `skills_keep`.
 - Nothing goes to Jira, Slack or GitHub without showing the full text first and getting an "ok"
   (the only exception: the channel summary in `slack-summary`).
 - Post only what helps someone else. No ticket for a small fix, no Slack message when there is nothing to report.

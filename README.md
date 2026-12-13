@@ -102,6 +102,12 @@ python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
 - `changelog`: changelog entries + HTML site + summary since the last summary
 - `worklog`: history of each task (task, plan, review, questions, tokens)
 
+Unused skills: when a service is not configured, `status.py` lists its skills (`git-pr` only when GitHub is not
+configured and `gh` is missing) and Claude asks once to delete them, so they don't load in every session.
+`status.py --skills off` deletes them and records them in `config.json` → `workflow.skills_off` with the
+`VERSION`; `--skills keep` keeps them and stops the question. A new copy of `.claude/` brings them back: the
+question comes again. To restore one later, copy `.claude/skills/<name>` from `workflow.source` at that version.
+
 Everything posted to Jira / GitHub / Slack is in English. General rules for Claude: `.claude/CLAUDE.md`.
 
 Current version: `.claude/VERSION`.
