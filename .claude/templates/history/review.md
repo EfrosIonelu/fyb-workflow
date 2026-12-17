@@ -1,6 +1,6 @@
 # Review — {{title}}
 
-- **Reviewer:** fresh subagent (saw only task.md, plan.md and the diff)
+- **Reviewer:** fresh subagent (saw only prompt.md, task.md, plan.md and the diff)
 - **Date:** {{date}}
 
 ## Major risks

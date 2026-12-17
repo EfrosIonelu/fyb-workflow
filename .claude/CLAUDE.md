@@ -37,6 +37,7 @@ These rules override the plugins' own defaults (both say they come first; this f
 - Small task: Ponytail only. No Superpowers skills, no plan, no subagents, no Superpowers docs.
 - History and changelog are mandatory for every code change, small or big, with or without Ponytail / Superpowers:
   the history folder (`worklog`) before the first edit, the changelog entry (`changelog`) at close.
+  Every prompt about the task is saved word for word in its `prompt.md`, with a Jira ticket too, also the later ones.
   Never skipped to go faster; "no plan" on a small task does not mean no history.
 - Big task: Superpowers for the process (plan, systematic debugging, review), only when the user agrees;
   Ponytail rules for the code itself (reuse, standard library, no new dependency for a few lines).
@@ -44,7 +45,7 @@ These rules override the plugins' own defaults (both say they come first; this f
   on big tasks or when the user asks. A bug fix gets a test that fails before the fix, when the code has tests.
 - Ponytail mode `full`. Not `ultra`: requirements from a ticket are not cut without asking the user.
 - Shortcuts are allowed when marked `shortcut: <the limit>, <when to upgrade>`; mention them at close.
-- The fresh review subagent (`worklog`) reviews against `task.md` and `plan.md`: missing requirements count,
+- The fresh review subagent (`worklog`) reviews against `prompt.md`, `task.md` and `plan.md`: missing requirements count,
   not only extra code.
 - Subagents: only when they save real work. Plans for subagents: few, grouped tasks (about 4-5 per feature,
   e.g. entities, admin, import/export, API), not one per small piece; each starts a new agent with its own context.

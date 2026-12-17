@@ -99,7 +99,7 @@ python3 .claude/scripts/sentry/to_slack.py --env sandbox --period 24h --dry-run
 - `slack-status`: status of a period (tasks + hotfixes from the changelog), posted on Slack after "ok"
 - `sentry`, `sentry-fix`, `sentry-slack`: Sentry errors: read, fix, post
 - `changelog`: changelog entries + HTML site + summary since the last summary
-- `worklog`: history of each task (task, plan, review, questions, tokens)
+- `worklog`: history of each task (the prompts word for word, task, plan, review, questions, tokens)
 
 Unused skills: when a service is not configured, `status.py` lists its skills (`git-pr` only when GitHub is not
 configured and `gh` is missing) and Claude asks once to delete them, so they don't load in every session.

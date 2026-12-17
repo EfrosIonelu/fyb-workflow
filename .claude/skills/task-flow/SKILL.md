@@ -47,7 +47,7 @@ Rules:
   unless it affects other people (shared environment down, a blocked teammate, data issue).
 - Branch: `python3 .claude/scripts/git/branch.py ENE-12 --create` or `--hotfix --create`. An existing branch is
   never reused: the script picks `_v1`, `_v2`, … See the `git-pr` skill.
-- Code changes → start the history folder (`worklog` skill) before the first edit. Mandatory for every task,
+- Code changes → start the history folder with the prompt in it (`worklog` skill) before the first edit. Mandatory for every task,
   small or big, whatever plugin is used (Ponytail, Superpowers); never skipped to go faster.
 
 ## 2. During the work: a bug is found

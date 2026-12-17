@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Create a history folder from the templates and print its path.
 
-usage: log/history_new.py --jira ENE-3 [--title "..."]          -> project/history/2026-12-06_ENE-3/
-       log/history_new.py --prompt-file p.txt [--title "..."]   -> project/history/2026-12-06_<title-slug>/
+usage: log/history_new.py --jira ENE-3 --prompt-file p.txt [--title "..."]   -> project/history/2026-12-06_ENE-3/
+       log/history_new.py --prompt-file p.txt [--title "..."]                -> project/history/2026-12-06_<title-slug>/
+       log/history_new.py --folder 2026-12-06_<name> --prompt-file p.txt     -> adds a later prompt to that folder
+The prompt goes into prompt.md word for word. When prompt.md is already there, it is added below with the date and time.
 Names follow common/names.py: YYYY-MM-DD_<text>, _v1, _v2 ... when taken. The date is the day the work started.
 An existing Jira folder (any date) is reused: a ticket has one folder; missing files are added, none overwritten.
 """
@@ -24,11 +26,15 @@ HISTORY = ROOT / "project" / "history"
 FILES = ["task.md", "plan.md", "review.md", "questions_and_responses.md"]
 
 p = argparse.ArgumentParser()
-g = p.add_mutually_exclusive_group(required=True)
+g = p.add_mutually_exclusive_group()
 g.add_argument("--jira")
-g.add_argument("--prompt-file")
+g.add_argument("--folder", help="an existing history folder, for a later prompt on the same work")
+p.add_argument("--prompt-file", required=True)
 p.add_argument("--title", default="")
 a = p.parse_args()
+prompt = Path(a.prompt_file).read_text().strip()
+if not prompt:
+    sys.exit("The prompt file is empty.")
 
 today = datetime.now().strftime("%Y-%m-%d")
 try:
@@ -36,14 +42,19 @@ try:
 except OSError:
     branch = "-"
 
-if a.jira:
+if a.folder:
+    folder = HISTORY / Path(a.folder).name
+    if not folder.is_dir():
+        sys.exit(f"No such history folder: {folder.name}")
+    source, title, files = "", a.title or folder.name, ["prompt.md"]
+elif a.jira:
     key = a.jira.upper()
     existing = sorted(f for f in HISTORY.glob("*") if f.is_dir() and (parse(f.name) or (0, ""))[1] == key)
     folder = existing[0] if existing else dated(HISTORY, key, day=today)
     jira_url = get("JIRA_URL").rstrip("/")
     source = f"[{key}]({jira_url}/browse/{key})" if jira_url else key
     title = a.title or key
-    files = FILES
+    files = ["prompt.md"] + FILES
 else:
     folder = dated(HISTORY, slug(a.title), day=today)
     source = "prompt (no Jira ticket)"
@@ -51,11 +62,14 @@ else:
     files = ["prompt.md"] + FILES
 
 values = {"{{date}}": today, "{{branch}}": branch, "{{title}}": title, "{{source}}": source,
-          "{{prompt}}": Path(a.prompt_file).read_text().strip() if a.prompt_file else ""}
+          "{{prompt}}": prompt}
 folder.mkdir(parents=True, exist_ok=True)
 for name in files:
     target = folder / name
     if target.exists():
+        if name == "prompt.md" and not target.read_text().rstrip().endswith(prompt):  # not twice when run again
+            with target.open("a") as f:
+                f.write(f"\n## {datetime.now():%Y-%m-%d %H:%M}\n\n{prompt}\n")
         continue
     text = (TEMPLATES / name).read_text()
     for k, v in values.items():

@@ -1,0 +1,45 @@
+{
+  "kind": "concept",
+  "date": "2026-12-17",
+  "title": "Prompts are saved in history",
+  "summary": "Everything the user writes about a task is kept word for word in its history folder, with a Jira ticket too.",
+  "tags": [
+    "worklog",
+    "history"
+  ],
+  "sections": [
+    {
+      "heading": "The idea",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A prompt often says more than the ticket: rules, corrections, choices. It is now saved in `prompt.md`, so the review and the next session can check the work against it."
+        }
+      ]
+    },
+    {
+      "heading": "How it works",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The first prompt is saved when the history folder is created, before the first edit.",
+            "Each later prompt that adds or changes something is added below, with the date and time.",
+            "The text stays as written, in the language of the user. Passwords and keys are replaced with `[secret]`.",
+            "Messages like \"ok\" or \"continue\" are not saved."
+          ]
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "python3 .claude/scripts/log/history_new.py --jira ENE-3 --prompt-file prompt.txt --title \"...\"\npython3 .claude/scripts/log/history_new.py --prompt-file prompt.txt --title \"...\"\npython3 .claude/scripts/log/history_new.py --folder 2026-12-06_ENE-3 --prompt-file later.txt"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "text": "`--prompt-file` is now required, also with `--jira`."
+        }
+      ]
+    }
+  ]
+}
