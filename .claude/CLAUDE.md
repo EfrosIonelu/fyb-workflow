@@ -51,7 +51,9 @@ These rules override the plugins' own defaults (both say they come first; this f
 - Each implementer brief gives the correct path to the spec, only the spec section the task needs,
   and 2-3 existing files to copy the pattern from, so the agent does not explore the project again.
 - Avoid redundant code reviews and repeated file reads. Prefer cheaper models for delegated work.
-- If the project has `graphify-out/`, use `graphify query` / `path` / `explain` to find code and its callers
-  before broad grep or reading many files. No graph → work as usual; don't build one without asking.
+- If the project has a `graphify-out/` (at the root or in an app folder, e.g. `control-plane/graphify-out/`), run
+  graphify from the folder that holds it. Before broad grep or reading many files: `graphify def|callers|importers
+  <name>` for one symbol, `graphify query "..."` for a feature across files. After a code change, `graphify update .`;
+  docs and images need `/graphify --update`. No graph → work as usual; don't build one without asking.
 - A plugin the user declined (`status.py` says `declined`) is not used and not mentioned.
 - Explicit user requests to use (or not use) a plugin always win.
